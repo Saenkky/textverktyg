@@ -86,7 +86,7 @@ public class Main {
         String command = args[0];
         Path file = Path.of(args[1]);
 
-        // Välj systemprompt efter kommando. Simplify och translate läggs till här senare.
+        // Välj systemprompt efter kommando.
         String systemPrompt = switch (command) {
             case "summarize" -> SUMMARIZE_PROMPT;
             case "simplify" -> SIMPLIFY_PROMPT;
@@ -101,16 +101,7 @@ public class Main {
         Config config = Config.load();
         ModelClient client = new ModelClient(config);
 
-        String answer;
-        try {
-            answer = client.askModel(systemPrompt, userText);
-        } catch (IOException e) {
-            // Tillfälligt meddelande. Nästa steg: skilja på "går inte att nå" och "timeout".
-            throw new AppException("Anropet till modellen misslyckades.");
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            throw new AppException("Anropet avbröts.");
-        }
+        String answer = client.askModel(systemPrompt, userText);
 
         System.out.println(answer);
         System.out.println();
