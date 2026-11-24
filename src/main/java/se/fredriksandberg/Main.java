@@ -66,7 +66,8 @@ public class Main {
             - Behåll innebörden, tonen och styckeindelningen.
             - Om texten redan är på engelska, returnera den oförändrad.
             - Svara bara med översättningen: ingen rubrik, inga kommentarer
-              och ingen inledning som "Here is the translation".
+              och ingen inledning som "Here is the translation"
+            - Översätt markeringen [MEJL] till [EMAIL] och [PERSONNUMMER] till [PERSONAL ID NUMBER].
             """;
 
     public static void main(String[] args) {
@@ -96,7 +97,16 @@ public class Main {
         };
 
         String text = readText(file);
-        String userText = wrapInTags(text);
+
+        // Byt ut personuppgifter innan texten lämnar datorn.
+        Masker.Result masked = Masker.mask(text);
+        if (masked.count() > 0) {
+            String word = masked.count() == 1 ? "personuppgift" : "personuppgifter";
+            System.out.println(masked.count() + " " + word + " maskerades innan texten skickades.");
+            System.out.println();
+        }
+
+        String userText = wrapInTags(masked.text());
 
         Config config = Config.load();
         ModelClient client = new ModelClient(config);
