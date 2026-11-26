@@ -1,3 +1,5 @@
+Slutprojekt i kursen *Prompt Engineering och generativ AI för utvecklare* på Nackademin, hösten 2026.
+
 # Textverktyg
 
 Ett litet Java-program som läser en textfil och låter en AI-modell sammanfatta den,
